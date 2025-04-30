@@ -1,0 +1,179 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>User Profile</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<style>
+		body {
+			font-family: 'Arial', sans-serif;
+			background: linear-gradient(135deg, #f0f0f0, #ffffff);
+			margin: 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 120vh;
+		}
+
+		.container {
+			background: #ffffff;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+			padding: 40px;
+			max-width: 500px;
+			width: 100%;
+			text-align: center;
+		}
+
+		h2 {
+			font-size: 28px;
+			font-weight: bold;
+			color: #333;
+			margin-bottom: 20px;
+			position: relative;
+		}
+
+		h2::after {
+			content: "";
+			display: block;
+			width: 60px;
+			height: 3px;
+			background: #28a745;
+			margin: 10px auto 0;
+			border-radius: 2px;
+		}
+
+		label {
+			display: block;
+			font-size: 14px;
+			color: #555;
+			margin-top: 15px;
+			text-align: left;
+		}
+
+		input,
+		select {
+			width: 100%;
+			padding: 12px;
+			font-size: 14px;
+			color: #333;
+			margin-top: 5px;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+			background: #f9f9f9;
+			transition: border-color 0.3s ease;
+		}
+
+		input:focus,
+		select:focus {
+			border-color: #28a745;
+			outline: none;
+			box-shadow: 0 0 8px rgba(40, 167, 69, 0.2);
+		}
+
+		button {
+			width: 100%;
+			padding: 12px;
+			font-size: 16px;
+			font-weight: bold;
+			color: white;
+			background-color: #28a745;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			margin-top: 20px;
+			transition: background-color 0.3s ease, transform 0.2s ease;
+		}
+
+		button:hover {
+			background-color: #218838;
+			transform: translateY(-3px);
+		}
+
+		.navigation {
+			margin-bottom: 20px;
+			text-align: left;
+		}
+
+		.navigation a {
+			text-decoration: none;
+			font-size: 14px;
+			font-weight: bold;
+			padding: 10px 20px;
+			color: white;
+			background-color: #007bff;
+			border-radius: 8px;
+			transition: background-color 0.3s ease, transform 0.2s ease;
+		}
+
+		.navigation a:hover {
+			background-color: #0056b3;
+			transform: translateY(-2px);
+		}
+
+		.profile-icon {
+			font-size: 100px;
+			color: #007bff;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				padding: 20px;
+			}
+
+			button,
+			input,
+			select {
+				font-size: 14px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="navigation">
+			<a href="/home">
+				<i class="fas fa-home"></i> Home
+			</a>
+		</div>
+		<div class="profile-icon">
+			<i class="fas fa-user-circle"></i>
+		</div>
+		<h2>Your Profile</h2>
+		<!-- Success message -->
+		<div th:if="${successMessage}" style="background-color: #d4edda; color: #155724; padding: 15px; margin-bottom: 20px; 
+		                  border: 1px solid #c3e6cb; border-radius: 5px;">
+			<i class="fas fa-check-circle"></i> <span th:text="${successMessage}"></span>
+		</div>
+
+		<form method="post" th:action="@{/profile/update}" th:object="${user}">
+			<input th:name="${_csrf.parameterName}" th:value="${_csrf.token}" type="hidden" />
+			<label for="name">
+				<i class="fas fa-user"></i> Name
+			</label>
+			<input id="name" placeholder="Enter your name" required="" th:field="*{name}" type="text" />
+			<label for="email">
+				<i class="fas fa-envelope"></i> Email
+			</label>
+			<input id="email" placeholder="Enter your email" required="" th:field="*{email}" type="email" />
+			<label for="dateOfBirth">
+				<i class="fas fa-calendar-alt"></i> Date of Birth
+			</label>
+			<input id="dateOfBirth" th:field="*{dateOfBirth}" type="date" />
+			<label for="gender">
+				<i class="fas fa-venus-mars"></i> Gender
+			</label>
+			<select id="gender" th:field="*{gender}">
+				<option value="male">Male</option>
+				<option value="female">Female</option>
+				<option value="other">Other</option>
+			</select>
+			<button type="submit">
+				<i class="fas fa-save"></i> Update Profile
+			</button>
+		</form>
+	</div>
+</body>
+
+</html>

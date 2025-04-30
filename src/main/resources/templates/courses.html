@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Courses</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<style>
+		body {
+			font-family: 'Roboto', sans-serif;
+			margin: 0;
+			padding: 0;
+			background-color: #eef2f5;
+			color: #333;
+		}
+
+		header div {
+			font-size: 30px;
+			font-weight: 700;
+		}
+
+		header {
+			background-color: #0077cc;
+			color: #fff;
+			padding: 10px 30px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			position: sticky;
+			top: 0;
+			z-index: 10;
+		}
+
+		header nav {
+			display: flex;
+			align-items: center;
+		}
+
+		header a {
+			color: #fff;
+			font-size: 18px;
+			text-decoration: none;
+			font-weight: 500;
+			margin: 0 15px;
+			transition: color 0.3s;
+			display: flex;
+			align-items: center;
+		}
+
+		header a i {
+			margin-right: 8px;
+		}
+
+		header a:hover {
+			color: #ffe082;
+		}
+
+		.secondary-nav {
+			background-color: #f8f9fa;
+			padding: 10px;
+			display: flex;
+			justify-content: center;
+			gap: 20px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			border-bottom: 1px solid #ddd;
+			border: 1px solid rgb(255, 255, 128);
+		}
+
+		.secondary-nav a {
+			color: #0077cc;
+			text-decoration: none;
+			font-weight: 500;
+			padding: 10px 20px;
+			border: 1px solid #0077cc;
+			border-radius: 20px;
+			transition: background-color 0.3s, color 0.3s;
+		}
+
+		.secondary-nav a:hover {
+			background-color: #0077cc;
+			color: #fff;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 30px auto;
+			padding: 20px;
+			background-color: #fff;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+			border-radius: 8px;
+		}
+
+		.title {
+			font-size: 36px;
+			margin-bottom: 20px;
+			text-align: center;
+			color: #0077cc;
+			font-weight: 700;
+			margin-top: 0vh;
+		}
+
+		.add-course {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 20px auto;
+			padding: 15px 30px;
+			background-color: #28a745;
+			color: #fff;
+			text-decoration: none;
+			border-radius: 8px;
+			font-weight: 500;
+			font-size: 18px;
+			transition: background-color 0.3s ease;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			width: max-content;
+			margin-right: 5vh;
+		}
+
+		.add-course i {
+			margin-right: 8px;
+		}
+
+		.add-course:hover {
+			background-color: #218838;
+		}
+
+		.course-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 20px;
+		}
+
+		.course-card {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			background-color: #f9f9f9;
+			border-radius: 8px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+			padding: 20px;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+			text-align: center;
+			position: relative;
+		}
+
+		.course-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+		}
+
+		.course-card h3 {
+			font-size: 24px;
+			margin-bottom: 10px;
+			color: #0077cc;
+		}
+
+		.course-card p {
+			font-size: 16px;
+			color: #666;
+			margin: 10px 0 15px;
+		}
+
+		.action-buttons {
+			display: flex;
+			gap: 15px;
+			margin-top: 15px;
+		}
+
+		.course-card a {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 10px 15px;
+			background-color: #0077cc;
+			color: #fff;
+			text-decoration: none;
+			border-radius: 4px;
+			font-weight: 500;
+			transition: background-color 0.3s ease;
+		}
+
+		.course-card a i {
+			margin-right: 8px;
+		}
+
+		.course-card a:hover {
+			background-color: #005fa3;
+		}
+
+		.course-card .delete {
+			background-color: #e74c3c;
+		}
+
+		.course-card .delete:hover {
+			background-color: #c0392b;
+		}
+
+		footer {
+			text-align: center;
+			padding: 15px;
+			background-color: #f1f1f1;
+			margin-top: 30px;
+			font-size: 14px;
+			color: #777;
+		}
+
+		footer a {
+			color: #0077cc;
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		footer a:hover {
+			text-decoration: underline;
+		}
+
+		.search-bar {
+			display: flex;
+			justify-content: center;
+			margin-bottom: 20px;
+		}
+
+		.search-bar input {
+			padding: 10px;
+			width: 300px;
+			border: 1px solid #ccc;
+			border-radius: 5px 0 0 5px;
+			outline: none;
+		}
+
+		.search-bar button {
+			padding: 10px 20px;
+			background-color: #0077cc;
+			color: white;
+			border: none;
+			border-radius: 0 5px 5px 0;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+
+		.search-bar button:hover {
+			background-color: #005fa3;
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<div><i class="fas fa-chalkboard-teacher"></i> Course Management</div>
+		<nav>
+			<a href="/home" th:href="@{/home}"><i class="fas fa-home"></i>Home</a>
+			<a href="/logout" th:href="@{/users/logout}"><i class="fas fa-sign-out-alt"></i>Logout</a>
+		</nav>
+	</header>
+
+	<div class="secondary-nav">
+		<a href="/lessons" th:href="@{/lesson}"><i class="fas fa-chalkboard"></i> Lessons</a>
+		<a href="/question-list" th:href="@{/quizzes/select}"><i class="fas fa-clipboard-list"></i> Quiz</a>
+		<a href="/enrollments" th:href="@{/enrollments}"><i class="fas fa-list"></i> Enrollments</a>
+		<a href="/materialhome" th:href="@{/materials}"><i class="fas fa-folder"></i> Study Materials</a>
+		<a href="/certificates" th:href="@{/certificates}"><i class="fas fa-award"></i> My Certificates</a>
+	</div>
+
+	<div class="container">
+		<div th:if="${successMessage}"
+			style="color:green; font-weight: bold; text-align: center;font-size: 180%; margin-bottom: 20px;">
+			<p th:text="${successMessage}"></p>
+		</div>
+		<a th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''INSTRUCTOR'')')}" href="/courses/new"
+			class="add-course">
+			<i class="fas fa-plus"></i> Add New Course
+		</a>
+		<h2 class="title">Available Courses</h2>
+
+		<form method="GET" action="/courses/searchFilter" class="search-bar">
+			<input type="text" name="query" placeholder="Search for courses..." required>
+			<button type="submit">Search</button>
+		</form>
+
+		<div th:if="${errorMessage}" style="color: red; font-weight: bold; text-align: center; margin-bottom: 20px;">
+			<p th:text="${errorMessage}"></p>
+		</div>
+
+		<div class="course-grid">
+			<div class="course-card" th:each="course : ${courses}">
+				<h3 th:text="${course.title}">Course Title</h3>
+				<p th:text="${course.description}">Course Description</p>
+				<div class="action-buttons">
+					<a class="edit" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''INSTRUCTOR'')')}"
+						th:href="@{/courses/edit/{id}(id=${course.id})}">
+						<i class="fas fa-edit"></i> Edit
+					</a>
+					<a class="edit" th:href="@{/feedback/course/{courseId}(courseId=${course.id})}">
+						<i class="fas fa-star"></i> Feedback
+					</a>
+					<a class="delete" th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+						th:href="@{/courses/delete/{id}(id=${course.id})}">
+						<i class="fas fa-trash"></i> Delete
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		<i class="fas fa-chalkboard-teacher"></i> Course Management | <a href="/home">Home</a>
+	</footer>
+</body>
+
+</html>

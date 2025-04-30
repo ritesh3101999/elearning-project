@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Generate Certificate</title>
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        select, button {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generate Certificate</h1>
+        <form th:action="@{/certificates/generate}" method="post">
+            <label for="user">Select User:</label>
+            <select id="user" name="userId" required>
+                <option th:each="user : ${user}" th:value="${user.id}" th:text="${user.name}"></option>
+            </select>
+
+            <label for="course">Select Course:</label>
+            <select id="course" name="courseId" required>
+                <option th:each="course : ${courses}" th:value="${course.id}" th:text="${course.title}"></option>
+            </select>
+
+            <button type="submit">Generate Certificate</button>
+        </form>
+		<a href="/certificates" class="btn btn-secondary">Back to Certificates</a>
+        <div th:if="${errorMessage}" class="message" th:text="${errorMessage}"></div>
+        <div th:if="${successMessage}" class="message" th:text="${successMessage}"></div>
+    </div>
+</body>
+</html>

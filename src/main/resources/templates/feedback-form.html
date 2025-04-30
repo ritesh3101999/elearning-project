@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Feedback Form</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: linear-gradient(to right, rgb(252, 209, 225), rgb(217, 232, 255));
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+			color: #333;
+		}
+
+		.container {
+			max-width: 600px;
+			width: 90%;
+			background: #fff;
+			padding: 40px;
+			border-radius: 12px;
+			box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+			overflow: hidden;
+		}
+
+		.header {
+			text-align: center;
+			margin-bottom: 30px;
+		}
+
+		.header h1 {
+			font-size: 2.5rem;
+			color: #2575fc;
+			margin: 0;
+		}
+
+		.header p {
+			color: #6a11cb;
+			margin: 5px 0 0;
+		}
+
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 8px;
+			font-weight: 500;
+			color: #333;
+		}
+
+		input,
+		textarea {
+			width: 100%;
+			min-height: 5vh;
+			padding: 10px;
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			font-size: 1rem;
+			background: #f9f9f9;
+			transition: border 0.3s, box-shadow 0.3s;
+		}
+
+		select {
+			width: 99vh;
+			min-height: 5vh;
+			padding: 10px;
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			font-size: 1rem;
+			background: #f9f9f9;
+			transition: border 0.3s, box-shadow 0.3s;
+		}
+
+		input:focus,
+		textarea:focus,
+		select:focus {
+			border-color: #2575fc;
+			box-shadow: 0 0 5px rgba(37, 117, 252, 0.3);
+			outline: none;
+		}
+
+		textarea {
+			resize: none;
+		}
+
+		button {
+			width: 100%;
+			padding: 12px;
+			font-size: 1rem;
+			font-weight: 600;
+			color: #fff;
+			background: linear-gradient(to right, #6a11cb, #2575fc);
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			transition: transform 0.3s;
+		}
+
+		button:hover {
+			transform: translateY(-2px);
+		}
+
+		.alert {
+			padding: 15px;
+			margin-top: 20px;
+			border-radius: 8px;
+			font-size: 0.9rem;
+		}
+
+		.alert-danger {
+			background: #ffebee;
+			color: #c62828;
+		}
+
+		.alert-success {
+			background: #e8f5e9;
+			color: #2e7d32;
+		}
+
+		.footer {
+			margin-top: 20px;
+			text-align: center;
+			font-size: 0.85rem;
+			color: #888;
+		}
+
+		.footer a {
+			color: #2575fc;
+			text-decoration: none;
+		}
+
+		.footer a:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="header">
+			<h1>Feedback Form</h1>
+			<p>Your feedback helps us improve</p>
+		</div>
+		<div th:if="${errorMessage}" class="alert alert-danger">
+			<p th:text="${errorMessage}"></p>
+		</div>
+
+		<div th:if="${successMessage}" class="alert alert-success">
+			<p th:text="${successMessage}"></p>
+		</div>
+
+		<form th:action="@{/feedback}" th:object="${feedback}" method="post">
+			<div class="form-group">
+				<label for="course">Course:</label>
+				<select th:field="*{course}" id="course">
+					<option value="" disabled selected>Select Course</option>
+					<option th:each="course : ${courses}" th:value="${course.id}" th:text="${course.title}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label for="rating">Rating (1 to 5):</label>
+				<select th:field="*{rating}" id="rating" required>
+					<option value="0" disabled selected>Select Rating</option>
+					<option value="1">1</option>
+					<option value="2">2</option>
+					<option value="3">3</option>
+					<option value="4">4</option>
+					<option value="5">5</option>
+				</select>
+			</div>
+
+			<div class="form-group">
+				<label for="comments">Comments:</label>
+				<textarea th:field="*{comment}" id="comments" rows="4"></textarea>
+			</div>
+
+			<button type="submit">Submit Feedback</button>
+		</form>
+
+		<div class="footer">
+			<p>E-Learning | <a href="/feedback">Feedback</a></p>
+		</div>
+	</div>
+</body>
+
+</html>

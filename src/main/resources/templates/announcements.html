@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>eLearning Announcements</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+	<style>
+		body {
+			font-family: 'Roboto', sans-serif;
+			background-color: #f7fafc;
+			margin: 0;
+			padding: 0;
+		}
+
+		.navbar {
+			background-color: #2b6cb0;
+			padding: 15px 30px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		}
+
+		.navbar .title {
+			font-size: 1.8em;
+			color: #ffffff;
+			font-weight: bold;
+		}
+
+		.navbar .nav-links a {
+			color: #ffffff;
+			text-decoration: none;
+			margin: 0 15px;
+			font-size: 1em;
+			font-weight: 500;
+			transition: color 0.3s ease;
+		}
+
+		.navbar .nav-links a:hover {
+			color: #ffeb3b;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 40px auto;
+			padding: 20px;
+			background-color: #ffffff;
+			border-radius: 12px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+
+		h1 {
+			text-align: center;
+			color: #333;
+			font-size: 2.5em;
+			margin-bottom: 30px;
+			text-decoration: underline;
+		}
+
+		.announcement-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 20px;
+		}
+
+		.announcement {
+			padding: 20px;
+			border-radius: 8px;
+			background-color: #f7fafc;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.announcement:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+		}
+
+		.announcement h3 {
+			margin: 0;
+			color: #2b6cb0;
+			font-size: 1.5em;
+		}
+
+		.announcement p {
+			color: #4a5568;
+			margin: 10px 0;
+			font-size: 1em;
+		}
+
+		.announcement a {
+			color: #e53e3e;
+			text-decoration: none;
+			font-size: 1em;
+			transition: color 0.3s ease;
+		}
+
+		.announcement a:hover {
+			color: #c53030;
+		}
+
+		.add-button {
+			display: block;
+			width: max-content;
+			margin: 0 auto 30px;
+			padding: 8px 20px;
+			text-align: center;
+			background-color: #38a169;
+			color: #fff;
+			text-decoration: none;
+			border-radius: 50px;
+			font-size: 1em;
+			transition: background-color 0.3s ease, transform 0.3s ease;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+
+		.add-button:hover {
+			background-color: #2f855a;
+			transform: translateY(-3px);
+		}
+
+		.announcement .timestamp {
+			font-size: 0.9em;
+			color: #6b7280;
+			margin-top: 5px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="navbar">
+		<div class="title">E-Learning Portal</div>
+		<div class="nav-links">
+			<a th:href="@{/home}"><i class="fas fa-home"></i> Home</a>
+			<a th:href="@{/users/logout}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+		</div>
+	</div>
+	<div class="container">
+		<h1>Announcements</h1>
+		<a href="/announcements/new" class="add-button"
+			th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''INSTRUCTOR'')')}">Add New Announcement</a>
+		<div class="announcement-list">
+			<div class="announcement" th:each="announcement : ${announcements}">
+				<h3 th:text="${announcement.title}">Announcement Title</h3>
+				<p th:text="${announcement.content}">Announcement Content</p>
+				<p class="timestamp" th:if="${announcement.createdAt!=null}"
+					th:text="'Posted on: ' + ${#temporals.format(announcement.createdAt,'MMM dd, yyyy HH:mm')}">Posted
+					on:
+					Date & Time</p>
+				<a th:href="@{'/announcements/delete/' + ${announcement.id}}"
+					th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''INSTRUCTOR'')')}">Delete</a>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

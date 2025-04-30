@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+   <title>Quizzes</title>
+   <!-- Font Awesome CDN -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   <style>
+       body {
+           font-family: 'Arial', sans-serif;
+           background-color: #f4f4f9;
+           margin: 0;
+           padding: 0;
+           color: #333;
+       }
+       header {
+           background-color: #4a90e2;
+           color: white;
+           padding: 20px;
+           text-align: center;
+           position: relative;
+       }
+       h1 {
+           margin: 0;
+           font-size: 2.5em;
+       }
+       main {
+           max-width: 800px;
+           margin: 20px auto;
+           padding: 20px;
+           background-color: white;
+           border-radius: 8px;
+           box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+       }
+       a {
+           text-decoration: none;
+           color: #4a90e2;
+       }
+       a:hover {
+           color: #0056b3;
+       }
+       ul {
+           list-style-type: none;
+           padding: 0;
+       }
+       li {
+           margin-bottom: 20px;
+           padding: 15px;
+           border: 1px solid #ddd;
+           border-radius: 5px;
+           background-color: #fafafa;
+           transition: transform 0.2s;
+       }
+       li:hover {
+           transform: scale(1.02);
+       }
+       h2 {
+           margin: 0 0 10px 0;
+           font-size: 1.5em;
+           color: #333;
+       }
+       p {
+           margin: 0 0 10px 0;
+           color: #666;
+       }
+       .btn-delete {
+           display: inline-block;
+           padding: 5px 10px;
+           background-color: #e74c3c;
+           color: white;
+           border-radius: 5px;
+           text-decoration: none;
+           transition: background-color 0.3s;
+       }
+       .btn-delete:hover {
+           background-color: #c0392b;
+       }
+       .btn-create {
+           display: inline-block;
+           margin-bottom: 20px;
+           padding: 10px 15px;
+           background-color: #2ecc71;
+           color: white;
+           border-radius: 5px;
+           text-decoration: none;
+           transition: background-color 0.3s;
+       }
+       .btn-create:hover {
+           background-color: #27ae60;
+       }
+       .fa {
+           margin-right: 5px;
+       }
+       .header-links {
+           position: absolute;
+           right: 20px;
+           top: 20px;
+       }
+       .header-links a {
+           color: white;
+           margin-left: 20px;
+           text-decoration: none;
+           font-size: 1em;
+           transition: color 0.3s;
+       }
+       .header-links a:hover {
+           color: #d1ecf1;
+       }
+   </style>
+</head>
+<body>
+   <header>
+       <h1><i class="fas fa-graduation-cap"></i> Quizzes</h1>
+       <div class="header-links">
+           <a href="/home"><i class="fas fa-home"></i> Home</a>
+           <a href="/users/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+       </div>
+   </header>
+   <main>
+       <a href="/quizzes/new" class="btn-create"><i class="fas fa-plus"></i> Create New Quiz</a>
+       <ul>
+           <li th:each="quiz : ${quizzes}">
+               <h2><i class="fas fa-question-circle"></i> <span th:text="${quiz.title}">Quiz Title</span></h2>
+               <p><i class="fas fa-book"></i> Course: <span th:text="${quiz.course.title}">Course Name</span></p>
+               <a th:href="@{/quizzes/delete/{id}(id=${quiz.id})}" class="btn-delete"><i class="fas fa-trash"></i> Delete</a>
+           </li>
+       </ul>
+   </main>
+</body>
+</html>

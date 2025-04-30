@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Questions</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+	<style>
+		/* General Reset */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+			color: #333;
+			margin: 0;
+			padding: 20px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			min-height: 100vh;
+		}
+
+		.navigation {
+			width: 100%;
+			background: #007bff;
+			padding: 15px 30px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			position: fixed;
+			top: 0;
+			left: 0;
+			z-index: 1000;
+		}
+
+		.navigation a {
+			text-decoration: none;
+			font-size: 1em;
+			color: #ffffff;
+			padding: 8px 20px;
+			border-radius: 5px;
+			transition: background 0.3s ease, color 0.3s ease;
+			display: flex;
+			align-items: center;
+			margin: 5px;
+		}
+
+		.navigation a i {
+			margin-right: 8px;
+		}
+
+		.navigation a:hover {
+			background: #0056b3;
+			color: #ffffff;
+		}
+
+		.logo {
+			font-size: 1.5em;
+			font-weight: 600;
+			color: #ffffff;
+		}
+
+		.container {
+			width: 100%;
+			max-width: 1000px;
+			background: #fff;
+			padding: 25px;
+			box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+			border-radius: 12px;
+			animation: fadeIn 1s ease-in-out;
+			margin-top: 80px;
+			/* Adjust for fixed navigation bar */
+		}
+
+		h1 {
+			color: #007bff;
+			margin-bottom: 20px;
+			font-size: 2.5rem;
+			text-align: center;
+			font-weight: 600;
+		}
+
+		/* Add Question Button */
+		.actions {
+			display: flex;
+			justify-content: flex-end;
+			margin-bottom: 15px;
+		}
+
+		.button {
+			background-color: #28a745;
+			color: white;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			text-decoration: none;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.button:hover {
+			background-color: #218838;
+			transform: scale(1.05);
+			color: #fff;
+		}
+
+		/* Questions List */
+		ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		li {
+			background-color: #ffffff;
+			padding: 20px;
+			margin-bottom: 20px;
+			border-radius: 12px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		li:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+		}
+
+		.question-content {
+			font-size: 1.1rem;
+			font-weight: 500;
+			color: #495057;
+		}
+
+		.options {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+			margin-top: 5px;
+			font-size: 0.95rem;
+		}
+
+		.options span {
+			background: #f8f9fa;
+			padding: 8px 12px;
+			border-radius: 5px;
+			border: 1px solid #e2e6ea;
+			transition: all 0.3s ease;
+		}
+
+		.options span:hover {
+			background-color: #e2e6ea;
+		}
+
+		.correct-option {
+			font-weight: bold;
+			color: #28a745;
+			font-size: 1rem;
+		}
+
+		.delete {
+			color: #e74c3c;
+			text-decoration: none;
+			font-weight: 500;
+			transition: color 0.3s ease;
+		}
+
+		.delete:hover {
+			color: #c0392b;
+			text-decoration: underline;
+		}
+
+		.icon {
+			margin-right: 5px;
+		}
+
+		/* Responsive */
+		@media (max-width: 768px) {
+			.container {
+				padding: 15px;
+			}
+
+			.options {
+				grid-template-columns: 1fr;
+			}
+
+			.button {
+				padding: 8px 15px;
+			}
+
+			h1 {
+				font-size: 2rem;
+			}
+
+			.navigation {
+				flex-direction: column;
+			}
+
+			.navigation a {
+				margin: 10px 0;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="navigation">
+		<a href="/home"><i class="fas fa-home"></i> Home</a>
+		<a href="/questions"><i class="fas fa-question-circle"></i> Questions</a>
+		<a href="/quizzes"><i class="fas fa-plus-circle"></i> Add New Quiz</a>
+		<a th:if="${quizId != null}" th:href="@{/questions/attempt/{quizId}(quizId=${quizId})}">
+			<i class="fas fa-clipboard-list"></i> Attempt Quiz
+		</a>
+		<a th:unless="${quizId != null}" th:href="@{/quizzes/select}">
+			<i class="fas fa-clipboard-list"></i> Attempt Quiz
+		</a>
+		<a href="/users/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+	</div>
+	<div class="container">
+		<h1>Questions</h1>
+		<div th:if="${errorMessage}"
+			style="color:#e74c3c;border: 1px;border-radius: 5px;margin-bottom: 15px; font-size: 1.3em;">
+			<p th:text="${errorMessage}"></p>
+		</div>
+		<div class="actions">
+			<a class="button" th:if="${quizId != null}" th:href="@{/questions/new/{quizId}(quizId=${quizId})}">
+				<i class="fas fa-plus icon"></i> Add New Question
+			</a>
+			<a class="button" th:unless="${quizId != null}" th:href="@{/quizzes/select}">
+				<i class="fas fa-plus icon"></i> Add New Question
+			</a>
+		</div>
+		<ul>
+			<li th:each="question : ${questions}">
+				<div class="question-content" th:text="${question.content}">Question Content</div>
+				<div class="options">
+					<span>A. <span th:text="${question.optionA}">Option A</span></span>
+					<span>B. <span th:text="${question.optionB}">Option B</span></span>
+					<span>C. <span th:text="${question.optionC}">Option C</span></span>
+					<span>D. <span th:text="${question.optionD}">Option D</span></span>
+				</div>
+				<div class="correct-option">
+					Correct Option: <span th:text="${question.correctOption}">Correct Option</span>
+				</div>
+				<div class="actions">
+					<a th:href="@{/questions/delete/{id}(id=${question.id})}" class="delete">
+						<i class="fas fa-trash icon"></i> Delete
+					</a>
+				</div>
+			</li>
+		</ul>
+	</div>
+</body>
+
+</html>

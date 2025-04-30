@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Certificate of Completion</title>
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<style>
+		body {
+			font-family: 'Merriweather', serif;
+			background-color: #f9fafc;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		.certificate-container {
+			margin-top: 20px;
+			width: 100%;
+			max-width: 900px;
+			background-color: #ffffff;
+			border: 10px solid #3e64ff;
+			border-radius: 12px;
+			box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+			text-align: center;
+			padding: 50px;
+			position: relative;
+		}
+
+		.certificate-header {
+			margin-bottom: 40px;
+		}
+
+		.certificate-header img {
+			max-width: 120px;
+			margin-bottom: 20px;
+		}
+
+		.certificate-title {
+			font-size: 40px;
+			font-weight: 700;
+			color: #3e64ff;
+			margin-bottom: 20px;
+			position: relative;
+		}
+
+		.certificate-title::after {
+			content: '';
+			width: 450px;
+			height: 5px;
+			background-color: #f39c12;
+			display: block;
+			margin: 10px auto 0;
+		}
+
+		.certificate-body {
+			font-size: 18px;
+			margin: 30px 0;
+			color: #555;
+		}
+
+		.recipient-name {
+			font-size: 32px;
+			font-weight: bold;
+			color: #2c3e50;
+			margin: 15px 0;
+		}
+
+		.course-title {
+			font-size: 26px;
+			font-weight: bold;
+			color: #555;
+			margin: 10px 0;
+		}
+
+		.certificate-footer {
+			margin-top: 50px;
+			font-size: 16px;
+			color: #777;
+		}
+
+		.certificate-details {
+			font-size: 16px;
+			color: #777;
+			margin-top: 20px;
+			background-color: #f2f2f2;
+			padding: 15px 20px;
+			border-radius: 8px;
+			display: inline-block;
+			width: calc(100% - 40px);
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		}
+
+		.signature {
+			margin-top: 30px;
+			border-top: 1px solid #ddd;
+			width: 200px;
+			margin: 0 auto 10px;
+		}
+
+		.btn-download {
+			margin-top: 30px;
+			font-size: 16px;
+			padding: 12px 30px;
+			background-color: #3e64ff;
+			color: #fff;
+			border: none;
+			border-radius: 15px;
+			cursor: pointer;
+			text-decoration: none;
+			transition: background-color 0.3s;
+			margin-left: 20px;
+			margin-bottom: 60px;
+		}
+
+		.btn-download:hover {
+			background-color: rgb(255, 0, 0);
+		}
+
+		header div {
+			font-size: 30px;
+			font-weight: 700;
+		}
+
+		header {
+			background-color: #0077cc;
+			color: #fff;
+			padding: 10px 30px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			position: sticky;
+			top: 0;
+			z-index: 10;
+			width: 100%;
+		}
+
+		header nav {
+			display: flex;
+			align-items: center;
+		}
+
+		header a {
+			color: #fff;
+			font-size: 28px;
+			text-decoration: none;
+			font-weight: 500;
+			margin: 0 15px;
+			transition: color 0.3s;
+			display: flex;
+			align-items: center;
+		}
+
+		header a i {
+			margin-right: 8px;
+		}
+
+		header a:hover {
+			color: #ffe082;
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<div><a th:href="@{/certificates}"><i class="fas fa-award"></i> My Certificates</a></div>
+		<nav>
+			<a href="/home" th:href="@{/home}"><i class="fas fa-home"></i>Home</a>
+			<a href="/logout" th:href="@{/users/logout}"><i class="fas fa-sign-out-alt"></i>Logout</a>
+		</nav>
+	</header>
+
+	<div class="certificate-container" id="certificate">
+		<div class="certificate-header">
+			<img src="https://cdn.vectorstock.com/i/500p/02/84/open-book-logo-vector-36080284.jpg"
+				alt="Organization Logo">
+			<h1 class="certificate-title">Certificate of Completion</h1>
+		</div>
+		<div class="certificate-body">
+			<p>This certifies that</p>
+			<h2 class="recipient-name" th:text="${userName}">[Recipient Name]</h2>
+			<p>has successfully completed the course</p>
+			<h3 class="course-title" th:text="${courseTitle}">[Course Title]</h3>
+			<p>on</p>
+			<p th:text="${issueDate}">[Issue Date]</p>
+		</div>
+		<div class="certificate-details">
+			<p>Certificate Code: <span th:text="${certificateCode}">[Code]</span></p>
+		</div>
+		<div class="certificate-footer">
+			<div class="signature"></div>
+			<p>Authorized Signature</p>
+			<p>Authorized by elearning</p>
+		</div>
+	</div>
+
+	<a class="btn-download" onclick="downloadCertificate()"><i class="fas fa-download"></i> Download Certificate</a>
+
+	<script>
+		async function downloadCertificate() {
+			const element = document.getElementById('certificate');
+			const canvas = await html2canvas(element, {scale: 2});
+			const imgData = canvas.toDataURL('image/png');
+
+			const {jsPDF} = window.jspdf;
+			const pdf = new jsPDF('p', 'mm', 'a4');
+			const imgWidth = 210;
+			const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+			pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+			pdf.save('certificate.pdf');
+		}
+	</script>
+
+</body>
+
+</html>

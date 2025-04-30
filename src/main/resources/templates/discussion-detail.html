@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Discussion Detail</title>
+	<style>
+		body {
+			font-family: 'Arial', sans-serif;
+			background-color: #f0f0f0;
+		}
+
+		.container {
+			max-width: 800px;
+			margin: 50px auto;
+			padding: 20px;
+			background: #fff;
+			border-radius: 10px;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		}
+
+		h1 {
+			text-align: center;
+			margin-bottom: 20px;
+		}
+
+		.discussion-content {
+			margin-bottom: 20px;
+		}
+
+		.btn {
+			display: inline-block;
+			padding: 10px 15px;
+			background-color: #007bff;
+			color: white;
+			text-decoration: none;
+			border-radius: 5px;
+			transition: background-color 0.3s ease;
+		}
+
+		.btn:hover {
+			background-color: #0056b3;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<h1 th:text="${discussion.topic}">Discussion Topic</h1>
+		<div class="discussion-content">
+			<p th:text="${discussion.content}">Discussion Content</p>
+			<p><strong>Created on:</strong> <span th:text="${discussion.formattedDate}"></span></p>
+			<p th:if="${#lists.isEmpty(discussion.users)}">No users available for this discussion.</p>
+			<!--<p th:each="user : ${discussion.users}"> 
+				 <strong>By:</strong> <span th:text="${user.name}">User Name</span>
+			</p>-->
+			<h2>Users Participating:</h2>
+			<ul>
+			    <li th:each="user : ${discussion.users}	">
+			        <span th:text="${user.name}"></span>
+			    </li>
+			</ul>
+		</div>
+		<a href="/discussion" class="btn">Back to Discussions</a>
+	</div>
+</body>
+
+</html>

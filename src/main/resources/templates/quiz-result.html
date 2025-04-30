@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quiz Result</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #dfe9f3, #ffffff);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: #007bff;
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: scale(1.2);
+            z-index: 0;
+        }
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: #007bff;
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: scale(1.2);
+            z-index: 0;
+        }
+        h1 {
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: #333;
+            position: relative;
+            z-index: 1;
+        }
+        h1::after {
+            content: '';
+            display: block;
+            width: 50vh;
+            height: 4px;
+            background: #007bff;
+            margin: 12px auto 0;
+            border-radius: 2px;
+            z-index: 1;
+        }
+        .result {
+            font-size: 24px;
+            margin-bottom: 35px;
+            color: #666;
+            z-index: 1;
+            position: relative;
+        }
+        .result p {
+            margin: 12px 0;
+            z-index: 1;
+        }
+        .result span {
+            color: #007bff;
+            font-weight: bold;
+        }
+        a {
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #007bff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+            z-index: 1;
+            position: relative;
+        }
+        a:hover {
+            background-color: #0056b3;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Result</h1>
+        <div class="result">
+            <p>Quiz: <span th:text="${quizTitle}"></span></p>
+            <p>Your Score: <span th:text="${score}"></span> / <span th:text="${totalQuestions}"></span></p>
+        </div>
+        <a href="/quizzes/select">Back to Quiz Selection</a>
+    </div>
+</body>
+</html>

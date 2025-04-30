@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Error</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+		body {
+			font-family: 'Montserrat', sans-serif;
+			background: linear-gradient(135deg, #2193b0, #6dd5ed);
+			color: #34495e;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+			margin: 0;
+			padding: 20px;
+			box-sizing: border-box;
+		}
+
+		.error-container {
+			text-align: center;
+			background: rgba(255, 255, 255, 0.95);
+			padding: 50px;
+			border-radius: 15px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+			max-width: 600px;
+			width: 100%;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.error-container:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+		}
+
+		.icon {
+			font-size: 3.5em;
+			color: #e74c3c;
+			margin-bottom: 20px;
+		}
+
+		h1 {
+			font-size: 2.5em;
+			margin-bottom: 15px;
+			color: #2193b0;
+		}
+
+		p {
+			font-size: 1.1em;
+			margin-bottom: 20px;
+			line-height: 1.6;
+		}
+
+		.error-message {
+			color: #e74c3c;
+			font-weight: 700;
+		}
+
+		.additional-info {
+			font-size: 1em;
+			color: #7f8c8d;
+			margin-bottom: 20px;
+		}
+
+		a {
+			display: inline-block;
+			margin-top: 20px;
+			padding: 12px 30px;
+			font-size: 1em;
+			font-weight: 700;
+			color: #fff;
+			background-color: #2193b0;
+			border-radius: 25px;
+			text-decoration: none;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			transition: background-color 0.3s, box-shadow 0.3s;
+		}
+
+		a:hover {
+			background-color: #186a8d;
+			box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+		}
+	</style>
+</head>
+
+<body>
+	<div class="error-container">
+		<i class="fas fa-exclamation-triangle icon"></i>
+		<h1 th:text="${errorTitle != null ? errorTitle : 'Oops!'}">Oops!</h1>
+		<p>Status: <span th:text="${statusCode}">Unknown</span></p>
+		<div th:if="${errorMessage != null}" class="error-message">
+			<p th:text="${errorMessage}">An error occurred.</p>
+		</div>
+		<p th:if="${errorTitle == 'Certificate Generation Error'}" class="additional-info">
+			There seems to be an issue generating your certificate. Please verify the course and user details.
+		</p>
+		<a href="/home"><i class="fas fa-home button-icon"></i> Return to Home</a>
+	</div>
+</body>
+
+</html>

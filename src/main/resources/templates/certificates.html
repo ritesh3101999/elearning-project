@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>My Certificates</title>
+	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f4f4f9;
+			margin: 0;
+			padding: 0;
+		}
+
+		.container {
+			max-width: 900px;
+			margin: 50px auto;
+			background: #fff;
+			padding: 20px;
+			border-radius: 10px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+
+		h1 {
+			text-align: center;
+			color: #333;
+			margin-bottom: 20px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 20px;
+		}
+
+		th,
+		td {
+			padding: 10px;
+			text-align: left;
+			border-bottom: 1px solid #ddd;
+		}
+
+		th {
+			background-color: #f8f9fa;
+			font-weight: bold;
+		}
+
+		tr:hover {
+			background-color: #f1f1f1;
+		}
+
+		.btn {
+			margin: 5px;
+		}
+
+		.navigation {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 30px;
+		}
+
+		.navigation a {
+			text-decoration: none;
+			font-size: 1.1em;
+			padding: 12px 24px;
+			background-color: rgb(128, 128, 255);
+			color: white;
+			border-radius: 6px;
+			transition: background-color 0.3s ease;
+		}
+
+		.navigation a:hover {
+			background-color: rgb(0, 128, 255);
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="navigation">
+			<a href="/home">Home</a>
+			<a href="/users/logout">Logout</a>
+		</div>
+		<h1>My Certificates</h1>
+		<div class="text-right mb-3">
+			<a href="/certificates/generate" class="btn btn-success">Generate New Certificate</a>
+		</div>
+		<table>
+			<thead>
+				<tr>
+					<th>Course</th>
+					<th>Issue Date</th>
+					<th>Certificate Code</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="certificate : ${certificates}">
+					<td th:text="${certificate.course.title}">Course Title</td>
+					<td th:text="${certificate.issueDate}">Issue Date</td>
+					<td th:text="${certificate.certificateCode}">Certificate Code</td>
+					<td>
+						<a th:href="@{/certificates/view(certificateId=${certificate.id})}" class="btn btn-info">View
+							Certificate</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<a href="/courses" class="btn btn-secondary">Back to Courses</a>
+	</div>
+</body>
+
+</html>
