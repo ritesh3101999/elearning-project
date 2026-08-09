@@ -1,6 +1,8 @@
 
-# 🎓 E-Learning Platform  
-*A Java-based Spring Boot application with Thymeleaf for managing courses, enrollments, and user roles.*
+<h1 align="center">🎓 E-Learning Platform</h1>
+
+<p align="center">
+<i>A Java-based Spring Boot application with Thymeleaf for managing courses, enrollments, and user roles.</i></p>
 
 ---
 
@@ -22,9 +24,9 @@ This project is a full-stack **E-Learning Management System** built with **Java 
 - **Frontend**: HTML5, CSS3, Thymeleaf  
 - **Database**: MySQL  
 - **Build Tool**: Maven  
-- **Dependencies**:  
+
+**Core Dependencies:**  
   ```xml
-  <!-- In `pom.xml` -->
   <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -45,8 +47,8 @@ This project is a full-stack **E-Learning Management System** built with **Java 
 ## 🛠️ Installation & Setup  
 1. **Clone the Repository**  
    ```bash
-   git clone https://github.com/your-username/elearning-app.git
-   cd elearning-app
+   git clone https://github.com/your-username/elearning-project.git
+   cd elearning-project
    ```
 
 2. **Database Configuration**  
@@ -75,11 +77,11 @@ This project is a full-stack **E-Learning Management System** built with **Java 
 
 ---
 
-## 🧪 Default Admin Credentials  
+<!--## 🧪 Default Admin Credentials  
 - **Username**: `admin`  
 - **Password**: `admin123` *(Update after login for security)*  
 
----
+---  -->
 
 ## 📚 Pages & Functionality  
 | Page          | Description                          | Roles Allowed          |
@@ -94,9 +96,9 @@ This project is a full-stack **E-Learning Management System** built with **Java 
 ---
 
 ## 🛡️ Security Features  
-- Role-based access control via Spring Security.  
-- CSRF protection in all forms.  
-- Encrypted password storage using `BCryptPasswordEncoder`.  
+- **Role-Based Access Control (RBAC)** via Spring Security.  
+- **CSRF Protection** on all state-changing forms.  
+- **Password Encryption** using `BCryptPasswordEncoder`. 
 
 ---
 
@@ -105,14 +107,13 @@ This project is a full-stack **E-Learning Management System** built with **Java 
 src/main/
 ├── java/com.elearning/
 │   ├── Controller/     → Handles HTTP requests
-│   ├── Entity/         → Database models (Course, User, etc.)
-│   ├── Repository/     → JPA repositories
-│   ├── Service/        → Business logic
-│   └── Security/       → Security configuration
+│   ├── Entity/         → Database models (Course, User, Enrollment, etc.)
+│   ├── Repository/     → Spring Data JPA interfaces for database interaction
+│   ├── Service/        → Core business logic
+│   └── Security/       → Spring Security configuration and filters
 └── resources/
     ├── templates/      → Thymeleaf HTML templates
-    └── application.properties → App configuration
+    └── application.properties → Application and database configuration
 ```
 
----
 
