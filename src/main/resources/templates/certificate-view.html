@@ -2,6 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Certificate of Completion</title>
 	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
@@ -52,7 +54,7 @@
 
 		.certificate-title::after {
 			content: '';
-			width: 450px;
+			width: min(450px, 85%);
 			height: 5px;
 			background-color: #f39c12;
 			display: block;
@@ -164,6 +166,52 @@
 
 		header a:hover {
 			color: #ffe082;
+		}
+
+		@media (max-width: 768px) {
+			header {
+				padding: 10px 15px;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+
+			header div {
+				font-size: 20px;
+			}
+
+			header a {
+				font-size: 16px;
+				margin: 0 8px;
+			}
+
+			.certificate-container {
+				width: calc(100% - 30px);
+				margin: 15px;
+				padding: 25px 15px;
+				border-width: 6px;
+			}
+
+			.certificate-title {
+				font-size: 26px;
+			}
+
+			.recipient-name {
+				font-size: 24px;
+			}
+
+			.course-title {
+				font-size: 20px;
+			}
+
+			.certificate-details {
+				width: 100%;
+				word-break: break-word;
+			}
+
+			.btn-download {
+				margin-left: 0;
+				margin-bottom: 30px;
+			}
 		}
 	</style>
 </head>

@@ -2,17 +2,23 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Enrollment</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            padding: 0;
+            padding: 20px;
             font-family: 'Arial', sans-serif;
             background: linear-gradient(135deg, #a18cd1, #fbc2eb);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             color: #333;
         }
 
@@ -20,9 +26,21 @@
             background: #ffffff;
             border-radius: 20px;
             box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
-            width: 450px;
+            width: 100%;
+            max-width: 450px;
             padding: 40px;
             text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
         }
 
         h1 {

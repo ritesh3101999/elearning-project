@@ -2,19 +2,25 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>New Announcement</title>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 	<style>
+		* {
+			box-sizing: border-box;
+		}
+
 		body {
 			font-family: 'Poppins', sans-serif;
 			background-color: #e9ecef;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			height: 100vh;
+			min-height: 100vh;
 			margin: 0;
-			padding: 0;
+			padding: 20px;
 		}
 
 		.form-container {
@@ -88,6 +94,17 @@
 
 		.navigation a:hover {
 			background-color: #0056b3;
+		}
+
+		@media (max-width: 480px) {
+			.form-container {
+				width: 100%;
+				padding: 28px 20px;
+			}
+
+			.navigation {
+				margin-bottom: 20px;
+			}
 		}
 	</style>
 </head>

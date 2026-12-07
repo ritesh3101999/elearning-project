@@ -2,16 +2,23 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Add/Edit Course</title>
 	<style>
+		* {
+			box-sizing: border-box;
+		}
+
 		body {
 			font-family: 'Arial', sans-serif;
 			background-color: #f5f5f5;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			height: 100vh;
+			min-height: 100vh;
 			margin: 0;
+			padding: 20px;
 		}
 
 		.container {
@@ -42,6 +49,7 @@
 
 		input,
 		textarea {
+			width: 100%;
 			margin-bottom: 15px;
 			padding: 10px;
 			border: 1px solid #cccccc;

@@ -2,6 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Questions</title>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -188,7 +190,13 @@
 
 		/* Responsive */
 		@media (max-width: 768px) {
+			body {
+				padding: 0;
+			}
+
 			.container {
+				margin-top: 20px;
+				width: calc(100% - 20px);
 				padding: 15px;
 			}
 
@@ -205,11 +213,15 @@
 			}
 
 			.navigation {
+				position: static;
 				flex-direction: column;
+				padding: 10px 15px;
 			}
 
 			.navigation a {
-				margin: 10px 0;
+				margin: 4px 0;
+				width: 100%;
+				justify-content: center;
 			}
 		}
 	</style>

@@ -2,6 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>My Certificates</title>
 	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 	<style>
@@ -72,6 +74,24 @@
 		.navigation a:hover {
 			background-color: rgb(0, 128, 255);
 		}
+
+		@media (max-width: 768px) {
+			.container {
+				margin: 15px;
+				padding: 20px 15px;
+			}
+
+			.navigation {
+				flex-wrap: wrap;
+				gap: 10px;
+				margin-bottom: 20px;
+			}
+
+			.navigation a {
+				padding: 10px 16px;
+				font-size: 1em;
+			}
+		}
 	</style>
 </head>
 
@@ -85,6 +105,7 @@
 		<div class="text-right mb-3">
 			<a href="/certificates/generate" class="btn btn-success">Generate New Certificate</a>
 		</div>
+		<div class="table-responsive">
 		<table>
 			<thead>
 				<tr>
@@ -106,6 +127,7 @@
 				</tr>
 			</tbody>
 		</table>
+		</div>
 		<a href="/courses" class="btn btn-secondary">Back to Courses</a>
 	</div>
 </body>

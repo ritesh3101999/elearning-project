@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz Result</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(to bottom right, #dfe9f3, #ffffff);
@@ -60,7 +65,7 @@
         h1::after {
             content: '';
             display: block;
-            width: 50vh;
+            width: min(260px, 80%);
             height: 4px;
             background: #007bff;
             margin: 12px auto 0;
@@ -97,6 +102,19 @@
         a:hover {
             background-color: #0056b3;
             transform: translateY(-4px);
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .result {
+                font-size: 18px;
+            }
         }
     </style>
 </head>

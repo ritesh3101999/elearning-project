@@ -2,6 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Discussions</title>
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 	<style>
@@ -98,6 +100,28 @@
 
 		.navigation a:hover {
 			background-color: #0056b3;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				margin: 15px;
+				padding: 16px;
+			}
+
+			.navigation {
+				flex-wrap: wrap;
+				gap: 10px;
+				margin-bottom: 20px;
+			}
+
+			.navigation a {
+				padding: 10px 16px;
+				font-size: 1em;
+			}
+
+			.btn-container {
+				flex-wrap: wrap;
+			}
 		}
 	</style>
 </head>
